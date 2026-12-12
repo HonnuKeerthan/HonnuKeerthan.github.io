@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Honnu Keerthan | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Honnu Keerthan, an Information Science engineering student. Scroll through an animated night sky of twinkling stars and shooting stars to see about, skills, projects, education and contact sections. Dark space-themed design, similar to a developer portfolio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#050816; --bg2:#0b1030; --card:rgba(18,24,60,.62); --line:rgba(160,180,255,.18);
+  --text:#e8ecff; --muted:#9aa6d6; --gold:#ffd86b; --accent:#8fa8ff; --glow:rgba(143,168,255,.35);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{height:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:radial-gradient(ellipse at 20% 0%,var(--bg2),var(--bg) 60%) fixed;color:var(--text);
+  font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;background:rgba(5,8,22,.6);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{color:var(--gold);letter-spacing:.5px}
+nav div{display:flex;gap:18px;overflow-x:auto}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;white-space:nowrap;transition:color .2s}
+nav a:hover{color:var(--gold)}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 5vw 60px}
+section{padding:90px 0 20px}
+h2{font-size:1.7rem;margin:0 0 26px;display:flex;align-items:center;gap:10px}
+h2::before{content:"✦";color:var(--gold);text-shadow:0 0 14px var(--gold)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
+.hero small{color:var(--gold);letter-spacing:3px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);line-height:1.05;margin:12px 0;
+  background:linear-gradient(90deg,#fff,var(--accent),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:620px;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{padding:11px 22px;border-radius:999px;text-decoration:none;font-weight:500;border:1px solid var(--accent);color:var(--text);transition:.25s}
+.btn.pri{background:linear-gradient(135deg,#5c74ff,#9a6bff);border-color:transparent;box-shadow:0 0 22px var(--glow)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 26px var(--glow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(8px);transition:.3s}
+.card:hover{border-color:var(--accent);box-shadow:0 0 30px var(--glow);transform:translateY(-4px)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:20px}
+.stat{padding:10px 16px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:.9rem}
+.stat b{color:var(--gold);display:block;font-size:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:5px 13px;border-radius:999px;font-size:.85rem;background:rgba(143,168,255,.12);border:1px solid var(--line);color:var(--text)}
+.chip:hover{background:rgba(255,216,107,.15);border-color:var(--gold)}
+.card h3{margin:0 0 4px;font-size:1.15rem;color:var(--gold)}
+.card h4{margin:0;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.card ul{padding-left:18px;color:var(--muted);margin:12px 0}
+.card li{margin-bottom:8px}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:24px}
+.tl .item{position:relative;margin-bottom:26px}
+.tl .item::before{content:"★";position:absolute;left:-36px;top:0;color:var(--gold);text-shadow:0 0 10px var(--gold);background:var(--bg);font-size:.9rem}
+.tl .item span{color:var(--muted);font-size:.9rem}
+.contact a.row{display:flex;gap:12px;align-items:center;color:var(--text);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.contact a.row:hover{color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;color:var(--muted);padding:30px 5vw;font-size:.85rem}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<nav><b>★ HK</b><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<main>
+<section class="hero" id="home">
+  <small>Information Science &amp; Engineering</small>
+  <h1>Honnu Keerthan</h1>
+  <p>Final-year engineering student who builds web apps with Python, Flask and machine learning. Open to internships in Bangalore.</p>
+  <div class="cta">
+    <a class="btn pri" href="#projects">View projects</a>
+    <a class="btn" href="#contact">Get in touch</a>
+    <a class="btn" href="https://github.com/HonnuKeerthan" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<section id="about" class="rv">
+  <h2>About me</h2>
+  <div class="card">
+    <p style="margin-top:0">I’m a motivated IT student with a strong foundation in programming and problem-solving. I learn new technologies quickly, enjoy turning concepts into practical projects, and work well in a team. I’m eager to contribute to a dynamic engineering team while sharpening my technical and analytical skills.</p>
+    <div class="stats">
+      <div class="stat"><b>2</b>Full projects</div>
+      <div class="stat"><b>Aug 2027</b>BE graduation</div>
+      <div class="stat"><b>3</b>Languages spoken</div>
+      <div class="stat"><b>Mysuru</b>Karnataka, India</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="rv">
+  <h2>Skills constellation</h2>
+  <div class="grid">
+    <div class="card"><h4>Programming</h4><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C</span></div></div>
+    <div class="card"><h4>Core subjects</h4><div class="chips"><span class="chip">Operating Systems</span><span class="chip">Computer Networks</span><span class="chip">DBMS</span><span class="chip">OOP</span></div></div>
+    <div class="card"><h4>Databases</h4><div class="chips"><span class="chip">MySQL</span></div></div>
+    <div class="card"><h4>Tools &amp; platforms</h4><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span></div></div>
+    <div class="card"><h4>Also used in projects</h4><div class="chips"><span class="chip">Flask</span><span class="chip">TensorFlow</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></div>
+    <div class="card"><h4>Languages</h4><div class="chips"><span class="chip">English</span><span class="chip">Kannada</span><span class="chip">Hindi</span></div></div>
+  </div>
+</section>
+
+<section id="projects" class="rv">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h4>Web application</h4>
+      <h3>Electronics Store Management System</h3>
+      <ul>
+        <li>Web-based shop system to manage products, customers, workers and inventory.</li>
+        <li>Relational MySQL database with primary and foreign keys, CRUD operations and SQL queries for efficient data management.</li>
+        <li>User-friendly frontend connected to a Flask backend to streamline shop operations and transaction data.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">MySQL</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+    </div>
+    <div class="card">
+      <h4>Machine learning</h4>
+      <h3>Crop Disease Detection</h3>
+      <ul>
+        <li>Web app that classifies plant leaf diseases from uploaded images.</li>
+        <li>Trained and integrated an EfficientNetB4 deep learning model on a plant disease dataset to identify multiple crop diseases.</li>
+        <li>Gives treatment recommendations and preventive measures through an intuitive interface.</li>
+      </ul>
+      <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">TensorFlow</span><span class="chip">EfficientNetB4</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+    </div>
+  </div>
+  <p style="margin-top:20px"><a class="btn" href="https://github.com/HonnuKeerthan" target="_blank" rel="noopener">See code on GitHub →</a></p>
+</section>
+
+<section id="education" class="rv">
+  <h2>Education</h2>
+  <div class="tl">
+    <div class="item"><strong>BE, Information Science and Engineering</strong><br>The National Institute of Engineering, Mysuru<br><span>Expected Aug 2027</span></div>
+    <div class="item"><strong>PUC (PCMB)</strong><br>Sri Jayachamarajendra PU College, Mysuru<br><span>March 2023</span></div>
+    <div class="item"><strong>10th class</strong><br>Dayananda Arya Vidya Public School, Mysuru<br><span>July 2021</span></div>
+  </div>
+</section>
+
+<section id="contact" class="rv">
+  <h2>Contact</h2>
+  <div class="card contact">
+    <p style="margin-top:0;color:var(--muted)">Looking for an internship? Let’s talk.</p>
+    <a class="row" href="mailto:honnukeerthan17@gmail.com">✉ honnukeerthan17@gmail.com</a>
+    <a class="row" href="tel:+919019887140">☎ +91 90198 87140</a>
+    <a class="row" href="https://www.linkedin.com/in/honnu-keerthan-5669a5373/" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="row" href="https://github.com/HonnuKeerthan" target="_blank" rel="noopener">⌥ GitHub</a>
+  </div>
+</section>
+</main>
+<footer>Made under the stars ✦ Honnu Keerthan</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('sky'),x=c.getContext('2d'),W,H,stars=[],shoot=[],mx=0,my=0;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.min(260,Math.floor(W*H/6500));stars=[];
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,z:Math.random()*.8+.2,p:Math.random()*6.28,s:Math.random()*.03+.01,g:Math.random()<.12});
+  }
+  addEventListener('resize',size);size();
+  addEventListener('pointermove',function(e){mx=(e.clientX/W-.5);my=(e.clientY/H-.5)});
+  function frame(){
+    x.clearRect(0,0,W,H);
+    var sy=scrollY*.05;
+    for(var i=0;i<stars.length;i++){
+      var s=stars[i];s.p+=s.s;
+      var a=.45+.55*Math.sin(s.p),px=s.x-mx*14*s.z,py=((s.y-sy*s.z)%H+H)%H-my*14*s.z;
+      x.globalAlpha=Math.max(.1,a);x.fillStyle=s.g?'#ffd86b':'#dfe6ff';
+      x.shadowBlur=s.r>1.2?8:0;x.shadowColor=x.fillStyle;
+      x.beginPath();x.arc(px,py,s.r,0,6.283);x.fill();
+    }
+    x.shadowBlur=0;
+    if(!reduce&&Math.random()<.008)shoot.push({x:Math.random()*W,y:Math.random()*H*.5,vx:7+Math.random()*5,vy:3+Math.random()*3,l:1});
+    for(var j=shoot.length-1;j>=0;j--){
+      var t=shoot[j];t.x+=t.vx;t.y+=t.vy;t.l-=.018;
+      var g=x.createLinearGradient(t.x,t.y,t.x-t.vx*9,t.y-t.vy*9);
+      g.addColorStop(0,'rgba(255,255,255,'+t.l+')');g.addColorStop(1,'rgba(255,255,255,0)');
+      x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(t.x,t.y);x.lineTo(t.x-t.vx*9,t.y-t.vy*9);x.stroke();
+      if(t.l<=0)shoot.splice(j,1);
+    }
+    x.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();
+  if(reduce)addEventListener('scroll',frame,{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
